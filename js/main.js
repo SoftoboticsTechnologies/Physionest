@@ -168,16 +168,11 @@
     successDialog.setAttribute('aria-describedby', 'success-text');
     successDialog.innerHTML =
       '<div class="appt-card success-card">' +
+        '<button class="appt-modal__close" type="button" aria-label="Close" data-close><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></button>' +
         '<div class="success-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg></div>' +
         '<p class="success-hello"></p>' +
         '<h2 id="success-title"></h2>' +
         '<p id="success-text" class="success-text"></p>' +
-        '<ol class="success-steps"></ol>' +
-        '<div class="success-actions">' +
-          '<button class="btn btn--accent" type="button" data-close>Done</button>' +
-          '<a class="btn btn--whatsapp" href="https://wa.me/918660811031" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>' +
-        '</div>' +
-        '<p class="success-call">Need help sooner? Call <a href="tel:+918660811031">+91 86608 11031</a></p>' +
       '</div>';
     document.body.appendChild(successDialog);
     successDialog.addEventListener('click', function (e) {
@@ -189,17 +184,11 @@
     if (!successDialog) return false;
     var isContact = form.dataset.success === 'contact';
     var name = data.firstName || (data.name || '').split(' ')[0];
-    var steps = isContact
-      ? ['Our team reads your message', 'We reply to ' + (data.email || 'you') + ' or call you back']
-      : ['Our team reviews your request', 'We call you on ' + (data.phoneNumber || 'your number') + ' to confirm a time', 'Your physiotherapist visits or meets you as planned'];
     successDialog.querySelector('.success-hello').textContent = name ? 'Thank you, ' + name + '!' : 'Thank you!';
     successDialog.querySelector('#success-title').textContent = isContact ? 'Message Sent Successfully' : 'Appointment Request Received';
     successDialog.querySelector('#success-text').textContent = isContact
       ? 'We have received your message and will get back to you soon.'
-      : 'Your appointment request has been sent to PhysioNest. Here is what happens next:';
-    var list = successDialog.querySelector('.success-steps');
-    list.innerHTML = '';
-    steps.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; list.appendChild(li); });
+      : 'Your appointment request has been sent to PhysioNest. Our team will contact you soon.';
 
     var parentDialog = form.closest('dialog');
     if (parentDialog && parentDialog.open) parentDialog.close();
