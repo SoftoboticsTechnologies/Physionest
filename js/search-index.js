@@ -21,6 +21,11 @@ window.SEARCH_INDEX = [
   "text": "Get Appointment"
  },
  {
+  "title": "Contact Us",
+  "url": "contact.html",
+  "text": "Contact Us Get in touch Call us +91 86608 11031 Email physionestblr9@gmail.com WhatsApp Location Bangalore Open hours Mon-Fri 9:00 AM – 7:00 PM Sat-Sun 10:00 AM – 2:00 PM Send us a message"
+ },
+ {
   "title": "Customer Cabinet",
   "url": "customer-cabinet.html",
   "text": "Customer Cabinet Customer Dashboard Recent Posts Recent Comments No comments to show. Archives No archives to show. Categories No categories Recent Comments Archives Categories No categories Meta Log in Entries feed Comments feed WordPress.org"

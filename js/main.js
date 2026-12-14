@@ -162,16 +162,40 @@
 
       var endpoint = form.dataset.endpoint;
       if (endpoint) {
+        /* Sent as JSON: each field's name becomes a line in the email, and a
+           field named "email" becomes the reply-to address. */
+        var payload = { form: form.dataset.title || 'Website form' };
+        form.querySelectorAll('[data-label]').forEach(function (f) {
+          var v = f.value.trim();
+          if (v && f.name) payload[f.name] = v;
+        });
         var btn = form.querySelector('[type=submit]');
         btn.disabled = true;
-        fetch(endpoint, { method: 'POST', body: new FormData(form) })
+        btn.setAttribute('aria-busy', 'true');
+        if (status) status.className = 'form-status';
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
           .then(function (res) {
             if (!res.ok) throw new Error(res.status);
             form.reset();
             showStatus('info', form.dataset.msgSent || '');
           })
           .catch(function () { showStatus('error', form.dataset.msgError); })
-          .finally(function () { btn.disabled = false; });
+          .finally(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); });
+        return;
+      }
+
+      /* data-mailto: hand the details to the visitor's email app instead. */
+      var mailto = form.dataset.mailto;
+      if (mailto) {
+        var subjectField = form.querySelector('[data-label="Subject"]');
+        var subject = (subjectField && subjectField.value.trim()) || form.dataset.title || 'Website enquiry';
+        showStatus('info', form.dataset.msgHandoff);
+        window.location.href = 'mailto:' + mailto + '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(buildMessage(form));
         return;
       }
 
