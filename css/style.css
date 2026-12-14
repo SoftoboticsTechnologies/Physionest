@@ -586,14 +586,16 @@ html:has(.appt-modal[open]) { overflow: hidden; }
 .footer-item .icon { margin-top: .4em; color: var(--cyan); }
 .footer-email { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
 .footer-email:hover { color: var(--green); }
+/* Bottom bar: 30px total (3px + 24px content + 3px). Background intentionally
+   transparent so it is exactly the .site-footer background. */
 .footer-bottom {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
-  padding-block: 24px; border-top: 1px solid rgba(255, 255, 255, .1);
-  font-size: .9375rem; color: rgba(255, 255, 255, .6);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  padding-block: 3px; border-top: 1px solid rgb(255 255 255 / 8%);
+  background: transparent;
+  font-size: 12px; font-weight: 600; line-height: 24px; color: rgb(248 250 252 / 70%);
 }
-.footer-bottom { align-items: center; }
 .footer-bottom p { margin: 0; }
-.powered { display: inline-flex; align-items: center; gap: 12px; padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .85); font-weight: 600; }
+.powered { display: inline-flex; align-items: center; gap: 16px; padding-left: 16px; border-left: 1px solid rgb(255 255 255 / 8%); color: inherit; font-weight: inherit; }
 .powered a { display: inline-flex; border-radius: 4px; transition: opacity .2s, transform .2s var(--ease); }
 .powered a:hover { opacity: .85; transform: translateY(-1px); }
 .powered img { height: 24px; width: auto; }
