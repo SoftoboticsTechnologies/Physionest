@@ -95,6 +95,70 @@
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  /* ---------- Get Appointment popup ----------
+     Every link to get-appointment.html opens this dialog instead. The page
+     itself stays as the fallback when JavaScript or <dialog> is unavailable. */
+  var apptDialog = null;
+  if (typeof HTMLDialogElement === 'function') {
+    var ARROW = '<svg class="icon icon-arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>';
+    var XMARK = '<svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>';
+    function field(id, name, type, label, auto, extra) {
+      return '<div class="field' + (type === 'textarea' ? ' field--full' : '') + '">' +
+        '<label for="' + id + '">' + label + '<span class="req" aria-hidden="true">*</span></label>' +
+        (type === 'textarea'
+          ? '<textarea id="' + id + '" name="' + name + '" placeholder="' + label + '" data-label="' + label + '" required></textarea>'
+          : '<input id="' + id + '" name="' + name + '" type="' + type + '" placeholder="' + label + '" autocomplete="' + auto + '" data-label="' + label + '"' + (extra || '') + ' required>') +
+        '<span class="field-error" role="alert"></span></div>';
+    }
+    apptDialog = document.createElement('dialog');
+    apptDialog.className = 'appt-modal';
+    apptDialog.setAttribute('aria-labelledby', 'appt-modal-title');
+    apptDialog.innerHTML =
+      '<div class="appt-card appt-modal__card">' +
+        '<button class="appt-modal__close" type="button" aria-label="Close" data-close>' + XMARK + '</button>' +
+        '<h2 id="appt-modal-title">Get Appointment</h2>' +
+        '<p class="appt-modal__lead">Share your details and our team will call you to confirm a time.</p>' +
+        '<form novalidate data-validate data-title="Get Appointment"' +
+          ' data-endpoint="https://k5iewetbri.execute-api.ap-south-1.amazonaws.com/prod/contact"' +
+          ' data-msg-sent="Thank you! Your details have been sent. Our team will contact you soon."' +
+          ' data-msg-required="This field is required."' +
+          ' data-msg-email="Please enter a valid email address."' +
+          ' data-msg-phone="Please enter a valid phone number."' +
+          ' data-msg-error="Sorry, your details could not be sent. Please try again, or email us at physionestblr9@gmail.com.">' +
+          '<div class="form-grid">' +
+            field('m-appt-first', 'firstName', 'text', 'First Name', 'given-name') +
+            field('m-appt-last', 'lastName', 'text', 'Last Name', 'family-name') +
+            '<div class="hp-field" aria-hidden="true"><label for="m-appt-hp">Leave this field empty</label><input id="m-appt-hp" name="m-appt-hp" type="text" tabindex="-1" autocomplete="off"></div>' +
+            field('m-appt-phone', 'phoneNumber', 'tel', 'Phone', 'tel', ' data-phone') +
+            field('m-appt-email', 'email', 'email', 'Email', 'email') +
+            field('m-appt-message', 'message', 'textarea', 'Message') +
+          '</div>' +
+          '<div class="form-actions"><button class="btn btn--accent" type="submit">Book Now ' + ARROW + '</button></div>' +
+          '<p class="form-status" role="status" aria-live="polite"></p>' +
+        '</form>' +
+      '</div>';
+    document.body.appendChild(apptDialog);
+
+    var lastTrigger = null;
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href="get-appointment.html"]');
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+      e.preventDefault();
+      lastTrigger = link;
+      var st = apptDialog.querySelector('.form-status');
+      if (st) st.className = 'form-status';
+      apptDialog.showModal();
+      apptDialog.querySelector('#m-appt-first').focus();
+    });
+    apptDialog.addEventListener('click', function (e) {
+      // [data-close] button, or a click on the backdrop (outside the card)
+      if (e.target === apptDialog || e.target.closest('[data-close]')) apptDialog.close();
+    });
+    apptDialog.addEventListener('close', function () {
+      if (lastTrigger) lastTrigger.focus();
+    });
+  }
+
   /* ---------- Forms ----------
      Each form validates on the client using the original site's messages.
      If the form has a data-endpoint attribute it is POSTed there (configure a

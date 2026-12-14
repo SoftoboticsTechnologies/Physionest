@@ -499,6 +499,26 @@ button { cursor: pointer; }
 .contact-label { font-size: .8125rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
 .contact-list a { color: var(--white); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
 .contact-list a:hover { color: var(--green); }
+/* Get Appointment popup */
+.appt-modal {
+  width: min(680px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px);
+  padding: 0; border: 0; background: transparent; overflow: auto; overscroll-behavior: contain;
+}
+.appt-modal::backdrop { background: rgba(13, 43, 54, .62); backdrop-filter: blur(3px); }
+.appt-modal[open] { animation: appt-in .28s var(--ease); }
+@keyframes appt-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+html:has(.appt-modal[open]) { overflow: hidden; }
+.appt-modal__card { position: relative; }
+.appt-modal__card h2 { font-size: 1.9rem; margin: 0 48px 6px 0; }
+.appt-modal__lead { color: var(--muted); margin: 0 0 24px; }
+.appt-modal__close {
+  position: absolute; top: 20px; right: 20px; display: grid; place-items: center;
+  width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--mist); color: var(--ink); cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.appt-modal__close:hover { background: var(--ink); color: var(--white); }
+.appt-modal__close:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .appt-modal[open] { animation: none; } }
 .hp-field { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* =========================================================
