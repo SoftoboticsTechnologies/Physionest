@@ -159,6 +159,55 @@
     });
   }
 
+  /* ---------- Success popup (shown after any form is sent) ---------- */
+  var successDialog = null;
+  if (typeof HTMLDialogElement === 'function') {
+    successDialog = document.createElement('dialog');
+    successDialog.className = 'appt-modal success-modal';
+    successDialog.setAttribute('aria-labelledby', 'success-title');
+    successDialog.setAttribute('aria-describedby', 'success-text');
+    successDialog.innerHTML =
+      '<div class="appt-card success-card">' +
+        '<div class="success-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg></div>' +
+        '<p class="success-hello"></p>' +
+        '<h2 id="success-title"></h2>' +
+        '<p id="success-text" class="success-text"></p>' +
+        '<ol class="success-steps"></ol>' +
+        '<div class="success-actions">' +
+          '<button class="btn btn--accent" type="button" data-close>Done</button>' +
+          '<a class="btn btn--whatsapp" href="https://wa.me/918660811031" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>' +
+        '</div>' +
+        '<p class="success-call">Need help sooner? Call <a href="tel:+918660811031">+91 86608 11031</a></p>' +
+      '</div>';
+    document.body.appendChild(successDialog);
+    successDialog.addEventListener('click', function (e) {
+      if (e.target === successDialog || e.target.closest('[data-close]')) successDialog.close();
+    });
+  }
+
+  function showSuccess(form, data) {
+    if (!successDialog) return false;
+    var isContact = form.dataset.success === 'contact';
+    var name = data.firstName || (data.name || '').split(' ')[0];
+    var steps = isContact
+      ? ['Our team reads your message', 'We reply to ' + (data.email || 'you') + ' or call you back']
+      : ['Our team reviews your request', 'We call you on ' + (data.phoneNumber || 'your number') + ' to confirm a time', 'Your physiotherapist visits or meets you as planned'];
+    successDialog.querySelector('.success-hello').textContent = name ? 'Thank you, ' + name + '!' : 'Thank you!';
+    successDialog.querySelector('#success-title').textContent = isContact ? 'Message Sent Successfully' : 'Appointment Request Received';
+    successDialog.querySelector('#success-text').textContent = isContact
+      ? 'We have received your message and will get back to you soon.'
+      : 'Your appointment request has been sent to PhysioNest. Here is what happens next:';
+    var list = successDialog.querySelector('.success-steps');
+    list.innerHTML = '';
+    steps.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; list.appendChild(li); });
+
+    var parentDialog = form.closest('dialog');
+    if (parentDialog && parentDialog.open) parentDialog.close();
+    successDialog.showModal();
+    successDialog.querySelector('[data-close]').focus();
+    return true;
+  }
+
   /* ---------- Forms ----------
      Each form validates on the client using the original site's messages.
      If the form has a data-endpoint attribute it is POSTed there (configure a
@@ -245,7 +294,11 @@
           .then(function (res) {
             if (!res.ok) throw new Error(res.status);
             form.reset();
-            showStatus('info', form.dataset.msgSent || '');
+            if (showSuccess(form, payload)) {
+              if (status) status.className = 'form-status';
+            } else {
+              showStatus('info', form.dataset.msgSent || '');
+            }
           })
           .catch(function () { showStatus('error', form.dataset.msgError); })
           .finally(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); });

@@ -518,7 +518,29 @@ html:has(.appt-modal[open]) { overflow: hidden; }
 }
 .appt-modal__close:hover { background: var(--ink); color: var(--white); }
 .appt-modal__close:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .appt-modal[open] { animation: none; } }
+/* Success popup */
+.success-modal { width: min(520px, calc(100% - 32px)); }
+.success-card { text-align: center; }
+.success-check { width: 88px; height: 88px; margin: 0 auto 20px; border-radius: 50%; background: var(--green-50); display: grid; place-items: center; }
+.success-check svg { width: 60px; height: 60px; fill: none; stroke: var(--green-700); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.success-check circle { stroke: var(--green); stroke-dasharray: 151; stroke-dashoffset: 151; }
+.success-check path { stroke-dasharray: 36; stroke-dashoffset: 36; }
+.success-modal[open] .success-check circle { animation: success-draw .6s var(--ease) .1s forwards; }
+.success-modal[open] .success-check path { animation: success-draw .4s var(--ease) .6s forwards; }
+@keyframes success-draw { to { stroke-dashoffset: 0; } }
+.success-hello { margin: 0 0 4px; color: var(--green-700); font-weight: 800; }
+.success-card h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem); margin: 0 0 10px; }
+.success-text { color: var(--muted); margin: 0 0 20px; }
+.success-steps { list-style: none; counter-reset: step; margin: 0 0 28px; padding: 18px 20px; display: grid; gap: 12px; text-align: left; background: var(--mist); border-radius: var(--r-md); }
+.success-steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; font-weight: 600; color: var(--ink); }
+.success-steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--cyan); color: var(--white); font-size: .8125rem; font-weight: 800; }
+.success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.success-call { margin: 20px 0 0; font-size: .9375rem; color: var(--muted); }
+.success-call a { color: var(--ink); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .appt-modal[open] { animation: none; }
+  .success-check circle, .success-check path { animation: none !important; stroke-dashoffset: 0; }
+}
 .hp-field { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* =========================================================
