@@ -416,6 +416,9 @@ button { cursor: pointer; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .b-hero-media { position: relative; }
 .b-hero-media img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; border-radius: 200px 200px var(--r-xl) var(--r-xl); box-shadow: var(--shadow-lg); }
+.b-appt { padding: 36px; scroll-margin-top: 110px; }
+.b-appt h2 { font-size: 1.75rem; margin-bottom: 6px; }
+.b-appt .form-grid { gap: 16px; }
 .trust-card {
   position: absolute; left: -32px; bottom: 36px; max-width: 280px;
   padding: 20px 24px; border-radius: var(--r-lg); background: var(--white); box-shadow: var(--shadow-lg);

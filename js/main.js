@@ -141,7 +141,7 @@
 
     var lastTrigger = null;
     document.addEventListener('click', function (e) {
-      var link = e.target.closest('a[href="get-appointment.html"]');
+      var link = e.target.closest('a[href$="get-appointment.html"]');
       if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
       e.preventDefault();
       lastTrigger = link;
