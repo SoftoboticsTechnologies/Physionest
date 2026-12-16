@@ -654,6 +654,10 @@ html:has(.appt-modal[open]) { overflow: hidden; }
    ========================================================= */
 .card-link { color: inherit; text-decoration: none; }
 .card-link::after { content: "\2192"; margin-left: .35em; color: var(--cyan-700); }
+/* Stretch the title link over the whole card; buttons inside stay separately clickable */
+.photo-card, .icon-card { position: relative; }
+.card-link::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.photo-card .btn { position: relative; z-index: 2; }
 .card-link:hover, .card-link:focus-visible { color: var(--cyan-700); text-decoration: underline; text-underline-offset: 3px; }
 .crumbs { margin-bottom: 20px; font-size: .9375rem; color: rgba(255, 255, 255, .75); }
 .crumbs a { color: var(--white); text-underline-offset: 3px; }
