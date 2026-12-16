@@ -168,7 +168,7 @@ button { cursor: pointer; }
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   color: var(--white);
-  background: var(--ink) url("../images/home/physiotherapy-session.jpg") center/cover no-repeat;
+  background: var(--ink) url("../images/home/physiotherapy-session.webp") center/cover no-repeat;
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -181,7 +181,7 @@ button { cursor: pointer; }
   font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.25rem);
   color: var(--white); margin-bottom: 24px;
 }
-.hero h1 em { font-style: italic; color: var(--green); }
+.hero h1 em { font-style: italic; color: var(--green); white-space: nowrap; }
 .hero-lead { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); color: rgba(255, 255, 255, .82); max-width: 560px; margin-bottom: 0; }
 
 .form-card {

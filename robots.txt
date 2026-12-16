@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://physionest.in/sitemap.xml

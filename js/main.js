@@ -96,7 +96,7 @@
   }
 
   /* ---------- Get Appointment popup ----------
-     Every link to get-appointment.html opens this dialog instead. The page
+     Every link to /get-appointment/ opens this dialog instead. The page
      itself stays as the fallback when JavaScript or <dialog> is unavailable. */
   var apptDialog = null;
   if (typeof HTMLDialogElement === 'function') {
@@ -141,7 +141,7 @@
 
     var lastTrigger = null;
     document.addEventListener('click', function (e) {
-      var link = e.target.closest('a[href$="get-appointment.html"]');
+      var link = e.target.closest('a[href="/get-appointment/"]');
       if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
       e.preventDefault();
       lastTrigger = link;
